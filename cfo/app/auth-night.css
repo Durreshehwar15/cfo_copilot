@@ -1,0 +1,57 @@
+/* ===== Login page: misty forest, same layers as the landing page ===== */
+:root{--mx:0;--my:0}
+body .auth-page{background:#040a1c !important;overflow:hidden}
+.auth-wave-background{display:none !important}
+
+/* back: forest photo */
+body .auth-page::before{content:"";position:fixed;inset:-3%;z-index:0;pointer-events:none;
+  background:url(/night/bg.webp) center center/cover no-repeat;
+  transform:translate3d(calc(var(--mx)*-8px),calc(var(--my)*-5px),0);
+  transition:transform .35s ease-out;animation:au-breathe 26s ease-in-out infinite alternate}
+/* middle: ruins, bushes, grass */
+body .auth-page::after{content:"";position:fixed;inset:-3%;z-index:0;pointer-events:none;
+  background:url(/night/ground.webp) center bottom/cover no-repeat;
+  transform:translate3d(calc(var(--mx)*-26px),calc(var(--my)*-12px),0);
+  transition:transform .35s ease-out}
+/* light rays (behind the card) */
+body .auth-page-content::before{content:"";position:fixed;inset:-3%;z-index:-2;pointer-events:none;
+  background:url(/night/rays.webp) center bottom/cover no-repeat;mix-blend-mode:screen;
+  transform:translate3d(calc(var(--mx)*-12px),calc(var(--my)*-6px),0);
+  transition:transform .35s ease-out;animation:au-rays 9s ease-in-out infinite alternate}
+/* front: dark leaves and vines that sway */
+body .auth-page-content::after{content:"";position:fixed;inset:-3%;z-index:-1;pointer-events:none;
+  background:url(/night/front.webp) center bottom/cover no-repeat;transform-origin:50% 0;
+  transform:translate3d(calc(var(--mx)*-48px),calc(var(--my)*-20px),0);
+  transition:transform .35s ease-out;animation:au-sway 10s ease-in-out infinite alternate}
+@keyframes au-breathe{from{scale:1}to{scale:1.07}}
+@keyframes au-rays{from{opacity:.4}to{opacity:.95}}
+@keyframes au-sway{from{rotate:-.35deg}to{rotate:.35deg}}
+
+/* glass card */
+body .auth-page .card{background:rgba(6,16,44,.64) !important;border:1.5px solid rgba(124,198,255,.5) !important;
+  border-radius:26px !important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 0 70px rgba(70,150,255,.25) !important}
+body .auth-page h1{color:#e6f3ff !important;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 0 22px rgba(110,190,255,.5)}
+body .auth-page .subtitle{color:#a9c4ee !important}
+body .auth-page label{color:#cfe2ff !important}
+body .auth-page .tabs{background:rgba(124,198,255,.12) !important;border-radius:999px !important}
+body .auth-page .tab{border-radius:999px !important;color:#cfe2ff !important}
+body .auth-page .tab.active{background:#7cc6ff !important;color:#06122c !important}
+body .auth-page input{background:rgba(3,10,30,.72) !important;border:1px solid rgba(124,198,255,.45) !important;
+  color:#fff !important;border-radius:999px !important}
+body .auth-page input:focus{border-color:#bfe8ff !important;box-shadow:0 0 0 3px rgba(124,198,255,.25) !important;outline:none}
+body .auth-page input::placeholder{color:#7f9fcf !important}
+body .auth-page .btn-primary,
+body .auth-page button[type="submit"],
+body .auth-page .btn-local-dev{background:#e6f3ff !important;color:#06122c !important;border:0 !important;
+  border-radius:999px !important;font-weight:700;letter-spacing:.03em;font-size:18px !important}
+body .auth-page .btn-primary:hover,
+body .auth-page button[type="submit"]:hover{background:#fff !important;box-shadow:0 0 26px rgba(170,220,255,.6)}
+body .auth-page .btn-google{border-radius:999px !important;font-size:17px !important}
+body .auth-page .link-button,
+body .auth-page a{color:#9ed3ff !important}
+body .auth-page .divider{color:#7f9fcf !important}
+
+@media (prefers-reduced-motion:reduce){
+  body .auth-page::before,body .auth-page-content::before,body .auth-page-content::after{animation:none}
+}

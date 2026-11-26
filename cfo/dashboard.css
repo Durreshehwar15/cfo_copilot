@@ -1,0 +1,9 @@
+/* Dashboard typography: exactly two fonts.
+   - National Park: all text, numbers, buttons, inputs and chart labels
+   - Redaction 35: the page title and the card headings only */
+.nt-root.nt-dash{font-family:var(--font-body)}
+.nt-root.nt-dash .nt-title,
+.nt-root.nt-dash .nt-ribbon{font-family:var(--font-display);font-weight:400;text-transform:none;letter-spacing:.01em}
+.nt-root.nt-dash .nt-title{font-size:36px;line-height:1.1}
+.nt-root.nt-dash .nt-ribbon{font-size:18px;padding:5px 28px}
+.nt-root.nt-dash svg text{font-family:var(--font-body)}

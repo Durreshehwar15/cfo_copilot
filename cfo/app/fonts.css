@@ -1,0 +1,30 @@
+/* National Park: all text. Redaction 35: landing page headings. (SIL Open Font License) */
+@font-face{font-family:"National Park";font-style:normal;font-weight:200 800;font-display:swap;
+  src:url(/fonts/national-park-latin-wght-normal.woff2) format("woff2-variations"),
+      url(/fonts/national-park-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Redaction 35";font-style:normal;font-weight:400;font-display:swap;
+  src:url(/fonts/redaction-35-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Redaction 35";font-style:normal;font-weight:700;font-display:swap;
+  src:url(/fonts/redaction-35-latin-700-normal.woff2) format("woff2")}
+
+:root{
+  --font-sans:"National Park","Inter Variable",system-ui,sans-serif;
+  --font-body:"National Park","Inter Variable",system-ui,sans-serif;
+  --font-display:"Redaction 35",Georgia,"Times New Roman",serif;
+}
+/* a little larger text everywhere (rem-based sizes scale with this) */
+html{font-size:112.5%}
+body{font-family:var(--font-body);font-feature-settings:normal}
+button,input,select,textarea{font-family:inherit}
+
+/* landing page headings */
+.nt-landing .nt-title,
+.nt-landing .nt-h2,
+.nt-landing .nt-hero-title{font-family:var(--font-display);font-weight:400;text-transform:none;letter-spacing:.005em}
+/* tagline: normal body font, never italic */
+.nt-landing .nt-script{font-family:var(--font-body);font-weight:500;font-size:1.15em;letter-spacing:.01em}
+.nt-landing .nt-hero-title{font-size:clamp(58px,11vw,132px);line-height:.92}
+.nt-landing .nt-h2{font-size:clamp(36px,5.2vw,62px);line-height:1.02}
+
+/* No italic text on any page */
+html body *,html body *::before,html body *::after{font-style:normal !important}

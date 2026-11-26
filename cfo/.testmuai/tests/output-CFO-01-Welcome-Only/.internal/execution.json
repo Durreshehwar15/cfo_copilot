@@ -1,0 +1,48 @@
+{
+  "test_id": "0fdb881a-8387-404b-b7e9-a32f7fd766c3",
+  "version": "v4",
+  "auto_heal_version": "AH2",
+  "session_id": "1a34d4db-226a-43d5-a3b8-0be9fb135b6a",
+  "org_id": "3447791",
+  "user_id": "3627024",
+  "url": "http://localhost:8080/welcome",
+  "start_timestamp": "2026-11-26T05:27:16.436Z",
+  "end_timestamp": "2026-11-26T05:38:48.638Z",
+  "status": "error",
+  "commit_id": "1a34d4db-226a-43d5-a3b8-0be9fb135b6a",
+  "instructions": [
+    {
+      "content_type": "generative_block",
+      "instruction_id": "generative_block_72f35f3b653c4e9b92a539a9a966a2cd",
+      "generative_id": "72f35f3b653c4e9b92a539a9a966a2cd",
+      "objective": "Open http://localhost:8080/welcome. Wait until the welcome page is visible. Verify the welcome page heading is visible. Stop immediately. Do not click anything or navigate elsewhere.",
+      "status": "error",
+      "children": [],
+      "error_message": "Screenshot failed: TargetClosedError: screenshot: Target page, context or browser has been closed",
+      "error_code": "Screenshot failed",
+      "result_code": "510",
+      "bifurcation_context": [],
+      "approach_reason": [
+        "The run reached the welcome page successfully, then its own completion and evidence-capture steps were in the wrong order. The browser was no longer available when the screenshot was requested.",
+        "Change the automation flow so it verifies and captures the welcome-page evidence before ending or closing the browser session."
+      ],
+      "one_liner": "The welcome page loaded, but the automation tried to take its screenshot after the browser had already closed."
+    }
+  ],
+  "modules": [],
+  "uploaded_files": [],
+  "test_params": [],
+  "test_level_variables": "[]",
+  "test_global_variables": [],
+  "max_network_wait": 0,
+  "wait_buffer": 0,
+  "network_throttle": {},
+  "secrets": [],
+  "totp": [],
+  "environment_id": 0,
+  "environment": "",
+  "mobile_browser": false,
+  "native_popups": [],
+  "smartui": {},
+  "module_index": 0
+}

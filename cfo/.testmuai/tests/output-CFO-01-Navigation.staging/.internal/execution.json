@@ -1,0 +1,49 @@
+{
+  "test_id": "890d8ff6-f8cd-45e7-8bc8-1f41e247295b",
+  "version": "v4",
+  "auto_heal_version": "AH2",
+  "session_id": "30725964-a8dc-4080-8d19-7587f90f9c5f",
+  "org_id": "3447791",
+  "user_id": "3627024",
+  "url": "http://localhost:8080",
+  "start_timestamp": "2026-11-26T03:03:12.780Z",
+  "end_timestamp": "2026-11-26T03:12:11.510Z",
+  "status": "error",
+  "commit_id": "30725964-a8dc-4080-8d19-7587f90f9c5f",
+  "instructions": [
+    {
+      "content_type": "generative_block",
+      "instruction_id": "generative_block_1d93919f26cd43569e67409533d2d20d",
+      "generative_id": "1d93919f26cd43569e67409533d2d20d",
+      "objective": "Open http://localhost:8080/welcome. Verify the welcome page loads. Click Open the dashboard. Verify the dashboard is visible and the URL is /dashboard. Stop after verification. Do not modify financial data.",
+      "status": "error",
+      "children": [],
+      "error_message": "Screenshot failed: TargetClosedError: screenshot: Target page, context or browser has been closed",
+      "error_code": "Screenshot failed",
+      "result_code": "510",
+      "bifurcation_context": [],
+      "approach_reason": [
+        "The browser automation environment lost its page or browser context during screenshot capture, before the dashboard verification could be completed.",
+        "Check why the browser or page is being closed during the run, then rerun the navigation and dashboard verification.",
+        "evidence: error_ui_text: Screenshot failed: TargetClosedError: screenshot: Target page, context or browse"
+      ],
+      "one_liner": "The run stopped because the browser page closed while a screenshot was being taken."
+    }
+  ],
+  "modules": [],
+  "uploaded_files": [],
+  "test_params": [],
+  "test_level_variables": "[]",
+  "test_global_variables": [],
+  "max_network_wait": 0,
+  "wait_buffer": 0,
+  "network_throttle": {},
+  "secrets": [],
+  "totp": [],
+  "environment_id": 0,
+  "environment": "",
+  "mobile_browser": false,
+  "native_popups": [],
+  "smartui": {},
+  "module_index": 0
+}

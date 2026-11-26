@@ -1,0 +1,17 @@
+
+cashflow/**/Cache/
+cashflow/**/Cache_Data/
+cfo/**/Cache/
+cfo/**/Cache_Data/
+
+cashflow/**/Cache/
+cashflow/**/Cache_Data/
+cashflow/**/Code Cache/
+cfo/**/Cache/
+cfo/**/Cache_Data/
+cfo/**/Code Cache/
+
+cfo/.testmuai/chrome-profile-*/
+cfo/.testmuai/chrome-cdp-*/
+cfo/.testmuai/chrome-profile-cfo01/
+cfo/.testmuai/chrome-cdp-cfo01/

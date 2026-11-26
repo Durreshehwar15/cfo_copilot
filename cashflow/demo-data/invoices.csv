@@ -1,0 +1,4 @@
+Invoice ID,Client ID,Client Name,Amount,Due Date,Expected Payment Date,Status
+inv-001,acme,Acme Technologies,8500,2026-10-15,2026-11-15,overdue
+inv-002,pixel,Pixel Studio,2500,2026-11-20,2026-11-29,pending
+inv-003,nova,Nova Digital,1500,2026-11-25,2026-12-05,pending

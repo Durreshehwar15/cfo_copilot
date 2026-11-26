@@ -1,0 +1,49 @@
+{
+  "test_id": "822846ed-4ebf-4a85-83a9-c482c1489279",
+  "version": "v4",
+  "auto_heal_version": "AH2",
+  "session_id": "2920245e-ebfd-43d4-b18c-f9e1202f73a1",
+  "org_id": "3447791",
+  "user_id": "3627024",
+  "url": "http://localhost:8080",
+  "start_timestamp": "2026-11-26T04:23:23.131Z",
+  "end_timestamp": "2026-11-26T04:38:56.007Z",
+  "status": "error",
+  "commit_id": "2920245e-ebfd-43d4-b18c-f9e1202f73a1",
+  "instructions": [
+    {
+      "content_type": "generative_block",
+      "instruction_id": "generative_block_5ca0875e9e954cdc87f5a71c2e356e2f",
+      "generative_id": "5ca0875e9e954cdc87f5a71c2e356e2f",
+      "objective": "Open http://localhost:8080/welcome. Wait for the welcome page. Click 'Open the dashboard' exactly once. Verify the CFO dashboard is visible. Stop immediately. Do not open chat or navigate elsewhere.",
+      "status": "error",
+      "children": [],
+      "error_message": "Screenshot failed: TargetClosedError: screenshot: Target page, context or browser has been closed",
+      "error_code": "Screenshot failed",
+      "result_code": "510",
+      "bifurcation_context": [],
+      "approach_reason": [
+        "The browser target was closed during the run, so the automation could not take its required screenshot or continue the requested steps.",
+        "Check why the browser or its automation context is being closed during startup, then rerun the test in a stable browser session.",
+        "evidence: network_failure: GET http://localhost:8080/_agent-native/ping?configuration=1 -> None FAILED (net::ERR_ABORTED)"
+      ],
+      "one_liner": "The browser page closed before the run could click the dashboard link or verify the dashboard."
+    }
+  ],
+  "modules": [],
+  "uploaded_files": [],
+  "test_params": [],
+  "test_level_variables": "[]",
+  "test_global_variables": [],
+  "max_network_wait": 0,
+  "wait_buffer": 0,
+  "network_throttle": {},
+  "secrets": [],
+  "totp": [],
+  "environment_id": 0,
+  "environment": "",
+  "mobile_browser": false,
+  "native_popups": [],
+  "smartui": {},
+  "module_index": 0
+}

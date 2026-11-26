@@ -1,0 +1,48 @@
+{
+  "test_id": "b9aea9e4-9ad5-49da-9f32-61ff1beedcc9",
+  "version": "v4",
+  "auto_heal_version": "AH2",
+  "session_id": "b23a7cfd-fc41-49e5-b90f-378d817a691b",
+  "org_id": "3447791",
+  "user_id": "3627024",
+  "url": "http://localhost:8080",
+  "start_timestamp": "2026-11-26T05:57:04.163Z",
+  "end_timestamp": "2026-11-26T06:00:17.291Z",
+  "status": "error",
+  "commit_id": "b23a7cfd-fc41-49e5-b90f-378d817a691b",
+  "instructions": [
+    {
+      "content_type": "generative_block",
+      "instruction_id": "generative_block_e5203ee6fe4f4d22b6bdd65cb136bb08",
+      "generative_id": "e5203ee6fe4f4d22b6bdd65cb136bb08",
+      "objective": "Read the title of the currently open browser tab. Report the title and stop. Do not navigate, click, or take any additional actions.",
+      "status": "error",
+      "children": [],
+      "error_message": "Cancelled",
+      "error_code": "Cancelled by the user",
+      "result_code": "200",
+      "bifurcation_context": [],
+      "approach_reason": [
+        "The page loaded normally, but the agent did not complete the simple requested check and became stuck.",
+        "Update the automation to read the current document title immediately after the initial page load, save it to page_title, and end the run without taking further actions."
+      ],
+      "one_liner": "The browser opened the welcome page successfully, but the run stopped without recording the tab title."
+    }
+  ],
+  "modules": [],
+  "uploaded_files": [],
+  "test_params": [],
+  "test_level_variables": "[]",
+  "test_global_variables": [],
+  "max_network_wait": 0,
+  "wait_buffer": 0,
+  "network_throttle": {},
+  "secrets": [],
+  "totp": [],
+  "environment_id": 0,
+  "environment": "",
+  "mobile_browser": false,
+  "native_popups": [],
+  "smartui": {},
+  "module_index": 0
+}

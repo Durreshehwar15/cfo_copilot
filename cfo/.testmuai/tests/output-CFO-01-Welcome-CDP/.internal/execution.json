@@ -1,0 +1,48 @@
+{
+  "test_id": "b984b55c-ffbf-4aa3-a852-0f0e56c492e6",
+  "version": "v4",
+  "auto_heal_version": "AH2",
+  "session_id": "30f18d6b-bc68-414f-aa9b-5c8cb89277d0",
+  "org_id": "3447791",
+  "user_id": "3627024",
+  "url": "http://localhost:8080",
+  "start_timestamp": "2026-11-26T05:41:59.722Z",
+  "end_timestamp": "2026-11-26T05:47:12.289Z",
+  "status": "error",
+  "commit_id": "30f18d6b-bc68-414f-aa9b-5c8cb89277d0",
+  "instructions": [
+    {
+      "content_type": "generative_block",
+      "instruction_id": "generative_block_e66326dfce754b128ee1fef27354c890",
+      "generative_id": "e66326dfce754b128ee1fef27354c890",
+      "objective": "Verify that the CFO Copilot welcome page is visible and its main heading is present. Capture the page evidence before finishing. Do not click anything or navigate elsewhere. Stop after verification.",
+      "status": "error",
+      "children": [],
+      "error_message": "navigate_node: post-nav capture failed: TimeoutError: screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n",
+      "error_code": "Screenshot failed",
+      "result_code": "510",
+      "bifurcation_context": [],
+      "approach_reason": [
+        "The evidence capture operation stalled after navigation. The available requests completed successfully, but the browser did not return a screenshot before the timeout.",
+        "Retry the run and inspect the browser or automation host for screenshot-rendering hangs and resource exhaustion."
+      ],
+      "one_liner": "The browser automation could not finish taking the required page screenshot within 60 seconds."
+    }
+  ],
+  "modules": [],
+  "uploaded_files": [],
+  "test_params": [],
+  "test_level_variables": "[]",
+  "test_global_variables": [],
+  "max_network_wait": 0,
+  "wait_buffer": 0,
+  "network_throttle": {},
+  "secrets": [],
+  "totp": [],
+  "environment_id": 0,
+  "environment": "",
+  "mobile_browser": false,
+  "native_popups": [],
+  "smartui": {},
+  "module_index": 0
+}

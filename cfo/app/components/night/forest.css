@@ -1,0 +1,43 @@
+/* ===== Misty forest parallax ===== */
+.fp-root{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#040a1c}
+.fp-root.fp-abs{position:absolute}
+.fp-root.fp-abs .fp-layer{inset:-5%}
+.fp-layer{position:absolute;inset:-3%;will-change:transform;
+  transform:translate3d(calc(var(--mx,0)*var(--dx,0)*1px),
+    calc(var(--my,0)*var(--dy,0)*1px - min(calc(var(--sy,0)*var(--k,0)*1px), 8px)),0)}
+.fp-img{position:absolute;inset:0;background-repeat:no-repeat;background-position:center bottom;background-size:cover}
+.fp-bg{background-position:center center;animation:fp-breathe 26s ease-in-out infinite alternate}
+@keyframes fp-breathe{from{scale:1}to{scale:1.07}}
+.fp-rays{mix-blend-mode:screen;animation:fp-rays 9s ease-in-out infinite alternate}
+@keyframes fp-rays{from{opacity:.4}to{opacity:.95}}
+.fp-front{transform-origin:50% 0;animation:fp-sway 10s ease-in-out infinite alternate}
+@keyframes fp-sway{from{rotate:-.35deg}to{rotate:.35deg}}
+.fp-bushes{transform-origin:50% 100%;animation:fp-bush 7s ease-in-out infinite alternate}
+@keyframes fp-bush{from{rotate:-.15deg}to{rotate:.15deg}}
+
+.fp-mist{position:absolute;left:-30%;width:160%;height:36%;bottom:12%;filter:blur(14px);
+  background:radial-gradient(ellipse at 30% 60%,rgba(150,200,255,.20),transparent 60%),
+             radial-gradient(ellipse at 70% 50%,rgba(130,190,255,.16),transparent 62%);
+  animation:fp-mist 38s ease-in-out infinite alternate}
+.fp-mist.two{bottom:30%;opacity:.7;animation-duration:54s;animation-direction:alternate-reverse}
+@keyframes fp-mist{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+
+.fp-fly{position:absolute;border-radius:50%;background:#c8ffe2;box-shadow:0 0 10px 3px rgba(150,255,210,.65);
+  animation:fp-fly ease-in-out infinite alternate}
+@keyframes fp-fly{from{transform:translate(0,0);opacity:.2}50%{opacity:1}to{transform:translate(30px,-52px);opacity:.25}}
+
+/* darkens as you scroll so text stays readable */
+.fp-shade{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(3,8,24,.30) 0%,rgba(3,8,24,.55) 100%);
+  opacity:min(1,calc(.1 + var(--shade,var(--sy,0))/650))}
+
+/* landing page only: the scene fades to deep night as you scroll, so text stays readable */
+.fp-night{position:absolute;inset:0;background:#040a1c;opacity:calc(var(--p,0)*.82)}
+/* top of the page looks exactly as before; the nav turns solid once you scroll */
+.nt-landing .nt-nav{
+  background:linear-gradient(180deg,rgba(4,10,28,calc(.8 + var(--landing-p,0)*.15)),rgba(4,10,28,calc(var(--landing-p,0)*.9)));
+  backdrop-filter:blur(calc(var(--landing-p,0)*10px));-webkit-backdrop-filter:blur(calc(var(--landing-p,0)*10px))}
+
+@media (prefers-reduced-motion:reduce){
+  .fp-bg,.fp-rays,.fp-front,.fp-bushes,.fp-mist,.fp-fly{animation:none}
+}

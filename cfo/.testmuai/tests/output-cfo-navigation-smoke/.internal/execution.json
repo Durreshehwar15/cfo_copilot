@@ -1,0 +1,50 @@
+{
+  "test_id": "b1eec031-02fd-4a0d-a171-c79295a8ca38",
+  "version": "v4",
+  "auto_heal_version": "AH2",
+  "session_id": "50a007a8-f914-415a-906e-9e4169a05665",
+  "org_id": "3447791",
+  "user_id": "3627024",
+  "url": "http://localhost:8080",
+  "start_timestamp": "2026-11-26T02:46:58.461Z",
+  "end_timestamp": "2026-11-26T02:51:21.293Z",
+  "status": "error",
+  "commit_id": "50a007a8-f914-415a-906e-9e4169a05665",
+  "instructions": [
+    {
+      "content_type": "generative_block",
+      "instruction_id": "generative_block_dad96c4cee304bc4b62dc531dee3e39f",
+      "generative_id": "dad96c4cee304bc4b62dc531dee3e39f",
+      "objective": "Open http://localhost:8080/welcome. Click 'Open the dashboard'. Verify the URL is http://localhost:8080/dashboard and the dashboard is visible. Stop immediately after verification. Do not open chat, revisit welcome, inspect financial data, or perform any other actions.",
+      "status": "error",
+      "children": [],
+      "error_message": "navigate_node: post-nav capture failed: TimeoutError: screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n",
+      "error_code": "Screenshot failed",
+      "result_code": "510",
+      "bifurcation_context": [],
+      "approach_reason": [
+        "The browser capture process became unavailable or too slow after the navigation attempt. The available evidence does not show that the dashboard link or dashboard page itself behaved incorrectly.",
+        "Retry the run and investigate browser or host resource issues affecting screenshots. If it recurs, collect browser process logs and a trace around the navigation.",
+        "evidence: console_error: navigate_node: post-nav capture failed: TimeoutError: screenshot: Timeout 60000ms exceeded.",
+        "evidence: console_error:   - taking page screenshot"
+      ],
+      "one_liner": "The browser automation stopped because screenshot capture did not finish within 60 seconds after navigation."
+    }
+  ],
+  "modules": [],
+  "uploaded_files": [],
+  "test_params": [],
+  "test_level_variables": "[]",
+  "test_global_variables": [],
+  "max_network_wait": 0,
+  "wait_buffer": 0,
+  "network_throttle": {},
+  "secrets": [],
+  "totp": [],
+  "environment_id": 0,
+  "environment": "",
+  "mobile_browser": false,
+  "native_popups": [],
+  "smartui": {},
+  "module_index": 0
+}

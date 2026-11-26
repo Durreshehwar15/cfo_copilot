@@ -1,0 +1,55 @@
+{
+  "result": "pass",
+  "evaluated_at": "2026-11-26T06:37:03.186Z",
+  "evaluator": "evidence-cli 0.2.0",
+  "pack": {
+    "run_id": "ba6035ed-8af9-4fb2-b5f3-a42ec574129c",
+    "sha256": "294af0cbd196aa39eb598c822837867da7fda6f2af97ea23f6f66175a0d55fcb",
+    "contract": "0.1"
+  },
+  "policy": {
+    "id": "cfo-evidence-recorded",
+    "sha256": "35548abfe766631955db7d43a065ba9e5965ab8c052dfdfbcf3b766dc16a4ffe"
+  },
+  "catalog": {
+    "id": "kane-cli",
+    "version": 1,
+    "sha256": "9774e11a8a2240448d765bd4ad8eb1cf6c0444937e72050588b597539c890e77",
+    "source": "bundled"
+  },
+  "error": null,
+  "gates": [
+    {
+      "id": "finalized-pack",
+      "metric": "run.status",
+      "where": null,
+      "op": "equals",
+      "expected": "finalized",
+      "severity": "blocking",
+      "message": "Evidence pack must be finalized.",
+      "actual": "finalized",
+      "status": "pass",
+      "trust": "file",
+      "error": null,
+      "stored": null
+    },
+    {
+      "id": "contains-test-record",
+      "metric": "totals.tests",
+      "where": null,
+      "op": "min",
+      "expected": 1,
+      "severity": "blocking",
+      "message": "Evidence pack must contain at least one test record.",
+      "actual": 1,
+      "status": "pass",
+      "trust": "recomputed",
+      "error": null,
+      "stored": null
+    }
+  ],
+  "failed_gates": [],
+  "warnings": [],
+  "errored_gates": [],
+  "exit_code": 0
+}

@@ -1,0 +1,38 @@
+{
+  "status": "TIMEOUT",
+  "objective": "Open the CFO Copilot welcome page. Navigate to the dashboard. Verify that the CFO dashboard heading and main financial overview are visible. Stop after verification.",
+  "timedOut": true,
+  "finalEvent": null,
+  "events": [
+    {
+      "type": "stream_start",
+      "cli_version": "0.10.9",
+      "surface": "run",
+      "pid": 16916,
+      "v": 1,
+      "ts": "2026-11-26T07:09:01.541Z"
+    },
+    {
+      "type": "recording_state",
+      "enabled": true,
+      "session_id": "386d0758-8177-46d3-a8cc-5845f8fa0339",
+      "persist": true,
+      "session_name": "CFO-Copilot-Verification",
+      "test_path": "D:\\cfopilot\\cfo\\.testmuai\\tests\\CFO-Copilot-Verification_test.md",
+      "output_path": "D:\\cfopilot\\cfo\\.testmuai\\tests\\output-CFO-Copilot-Verification",
+      "v": 1,
+      "ts": "2026-11-26T07:09:01.562Z"
+    },
+    {
+      "type": "skill_update_available",
+      "current": null,
+      "latest": "0.1.4",
+      "install_cmd": "kane-cli install skill",
+      "v": 1,
+      "ts": "2026-11-26T07:09:05.341Z"
+    }
+  ],
+  "stdout": "{\"type\":\"stream_start\",\"cli_version\":\"0.10.9\",\"surface\":\"run\",\"pid\":16916,\"v\":1,\"ts\":\"2026-11-26T07:09:01.541Z\"}\n{\"type\":\"recording_state\",\"enabled\":true,\"session_id\":\"386d0758-8177-46d3-a8cc-5845f8fa0339\",\"persist\":true,\"session_name\":\"CFO-Copilot-Verification\",\"test_path\":\"D:\\\\cfopilot\\\\cfo\\\\.testmuai\\\\tests\\\\CFO-Copilot-Verification_test.md\",\"output_path\":\"D:\\\\cfopilot\\\\cfo\\\\.testmuai\\\\tests\\\\output-CFO-Copilot-Verification\",\"v\":1,\"ts\":\"2026-11-26T07:09:01.562Z\"}\n{\"type\":\"skill_update_available\",\"current\":null,\"latest\":\"0.1.4\",\"install_cmd\":\"kane-cli install skill\",\"v\":1,\"ts\":\"2026-11-26T07:09:05.341Z\"}\n",
+  "stderr": "Skill update available: not installed → 0.1.4 — run `kane-cli install skill`\n\nRunning on: Desktop · Chrome\n",
+  "updatedAt": "2026-11-26T07:10:33.642Z"
+}

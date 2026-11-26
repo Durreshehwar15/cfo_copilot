@@ -1,0 +1,48 @@
+{
+  "test_id": "5b7d6001-b749-4b0e-b9ec-b2eeecd8da0e",
+  "version": "v4",
+  "auto_heal_version": "AH2",
+  "session_id": "65a92b1a-683f-4a1b-b0b7-e396d5b9d733",
+  "org_id": "3447791",
+  "user_id": "3627024",
+  "url": "http://localhost:8080",
+  "start_timestamp": "2026-11-26T06:09:19.353Z",
+  "end_timestamp": "2026-11-26T06:23:14.846Z",
+  "status": "error",
+  "commit_id": "65a92b1a-683f-4a1b-b0b7-e396d5b9d733",
+  "instructions": [
+    {
+      "content_type": "generative_block",
+      "instruction_id": "generative_block_c04ff7b0ce714506a097382872b8855a",
+      "generative_id": "c04ff7b0ce714506a097382872b8855a",
+      "objective": "On the currently open welcome page, immediately read the browser document title. Store the value as page_title. Report page_title and stop. Do not navigate, click, or perform any other action.",
+      "status": "error",
+      "children": [],
+      "error_message": "navigate_node: post-nav capture failed: TimeoutError: screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n",
+      "error_code": "Screenshot failed",
+      "result_code": "510",
+      "bifurcation_context": [],
+      "approach_reason": [
+        "The welcome page loaded successfully, but the automation environment timed out while capturing a screenshot after navigation. There is no evidence that the page title or welcome page itself was broken.",
+        "Check the browser automation screenshot service and browser process health, then rerun the title-read task."
+      ],
+      "one_liner": "The run stopped because the browser could not finish taking its post-navigation screenshot within one minute."
+    }
+  ],
+  "modules": [],
+  "uploaded_files": [],
+  "test_params": [],
+  "test_level_variables": "[]",
+  "test_global_variables": [],
+  "max_network_wait": 0,
+  "wait_buffer": 0,
+  "network_throttle": {},
+  "secrets": [],
+  "totp": [],
+  "environment_id": 0,
+  "environment": "",
+  "mobile_browser": false,
+  "native_popups": [],
+  "smartui": {},
+  "module_index": 0
+}

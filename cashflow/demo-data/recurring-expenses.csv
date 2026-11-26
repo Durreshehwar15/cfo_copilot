@@ -1,0 +1,5 @@
+ID,Name,Monthly Amount,Next Due Date,Active
+office,Office rent,3200,2026-12-01,true
+adobe,Adobe subscription,65,2026-12-05,true
+figma,Figma subscription,45,2026-12-10,true
+hosting,Cloud hosting,180,2026-12-12,true

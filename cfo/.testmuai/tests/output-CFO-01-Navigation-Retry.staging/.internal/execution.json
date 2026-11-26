@@ -1,0 +1,50 @@
+{
+  "test_id": "554bca50-612b-47af-85f1-26f6a09600e8",
+  "version": "v4",
+  "auto_heal_version": "AH2",
+  "session_id": "ef0c7c39-9193-481b-8d20-ac8504058a53",
+  "org_id": "3447791",
+  "user_id": "3627024",
+  "url": "http://localhost:8080",
+  "start_timestamp": "2026-11-26T03:25:52.373Z",
+  "end_timestamp": "2026-11-26T03:44:49.165Z",
+  "status": "error",
+  "commit_id": "ef0c7c39-9193-481b-8d20-ac8504058a53",
+  "instructions": [
+    {
+      "content_type": "generative_block",
+      "instruction_id": "generative_block_cc386e4258954c19b4d16d17fab22227",
+      "generative_id": "cc386e4258954c19b4d16d17fab22227",
+      "objective": "Open http://localhost:8080/welcome. Wait for the welcome page to appear. Click 'Open the dashboard' exactly once. Wait for the dashboard page to appear. Verify that the CFO dashboard is visible. Capture one screenshot. Stop immediately. Do not open chat, navigate elsewhere, or perform any additional tests.",
+      "status": "error",
+      "children": [],
+      "error_message": "navigate_node: post-nav capture failed: TimeoutError: screenshot: Timeout 60000ms exceeded.\nCall log:\n  - taking page screenshot\n",
+      "error_code": "Screenshot failed",
+      "result_code": "510",
+      "bifurcation_context": [],
+      "approach_reason": [
+        "The screenshot capture process became unresponsive after navigation, even though the welcome page request completed successfully.",
+        "Retry the run and investigate the browser or automation screenshot service if screenshot capture continues to time out.",
+        "evidence: objective_contradiction: navigate_node: post-nav capture failed: TimeoutError: screenshot: Timeout 60000ms exceeded.",
+        "evidence: objective_contradiction:   - taking page screenshot"
+      ],
+      "one_liner": "The run stopped because the browser automation could not capture a screenshot within 60 seconds."
+    }
+  ],
+  "modules": [],
+  "uploaded_files": [],
+  "test_params": [],
+  "test_level_variables": "[]",
+  "test_global_variables": [],
+  "max_network_wait": 0,
+  "wait_buffer": 0,
+  "network_throttle": {},
+  "secrets": [],
+  "totp": [],
+  "environment_id": 0,
+  "environment": "",
+  "mobile_browser": false,
+  "native_popups": [],
+  "smartui": {},
+  "module_index": 0
+}

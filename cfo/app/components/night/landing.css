@@ -1,0 +1,155 @@
+/* CFO Copilot landing: painted jungle that opens and fades to a night cave as you scroll.
+   Layout rule: the artwork is a fixed scene; ALL content scrolls in normal flow above it. */
+
+.lp-root{--mx:0;--my:0;--sy:0;--t:0;
+  position:relative;min-height:100vh;color:#dbe8ff;background:#020c14;
+  font-family:var(--font-body,"National Park",system-ui,-apple-system,"Segoe UI",sans-serif)}
+.lp-root *,.lp-root *::before,.lp-root *::after{box-sizing:border-box}
+
+/* ---------- nav ---------- */
+.lp-nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:12px clamp(16px,4vw,48px);
+  background:linear-gradient(180deg,rgba(2,12,22,.9),rgba(2,12,22,.6));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(124,198,255,.16)}
+.lp-logo{display:flex;align-items:center;gap:12px;color:#eaf6ff;text-decoration:none;font-weight:700;
+  letter-spacing:.2em;font-size:13px}
+.lp-diamond{width:30px;height:30px;display:grid;place-items:center;transform:rotate(45deg);
+  border:1.5px solid #8fd3ff;border-radius:6px;color:#8fd3ff;box-shadow:0 0 14px rgba(124,198,255,.45)}
+.lp-diamond>span{transform:rotate(-45deg);font-size:13px}
+.lp-nav-links{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px)}
+.lp-nav-links a{color:#bcd8f6;text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;transition:color .2s}
+.lp-nav-links a:hover{color:#fff}
+.lp-btn{display:inline-flex;align-items:center;justify-content:center;color:#eaf6ff !important;text-decoration:none;
+  border:1.5px solid rgba(143,211,255,.7);border-radius:999px;padding:9px 20px;font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:700;background:rgba(10,30,60,.35);transition:all .22s}
+.lp-btn:hover{background:rgba(143,211,255,.18);box-shadow:0 0 24px rgba(124,198,255,.4);transform:translateY(-1px)}
+.lp-btn-lg{padding:14px 28px;font-size:13px;letter-spacing:.1em;text-transform:none;font-weight:600}
+.lp-btn-solid{background:#e9f4ff;color:#07203a !important;border-color:#e9f4ff}
+.lp-btn-solid:hover{background:#fff;box-shadow:0 0 30px rgba(180,225,255,.55)}
+
+/* ---------- fixed painted scene ---------- */
+.lp-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.lp-sky{position:absolute;inset:0;
+  background:linear-gradient(180deg,#0c283e 0%,#2e809e 55%,#a0d4e6 100%)}
+.lp-cave{position:absolute;inset:0;background:#020c14 center top/cover no-repeat;opacity:var(--t)}
+
+/* The scene is cut from your element sheet. Every piece keeps its own transparency, so there
+   are no rectangles or seams. --hf is the height of the grass strip at the bottom. */
+.lp-scene{--hf:min(12.5vw,22vh)}
+.lp-l{position:absolute;will-change:transform}
+.lp-i{position:absolute;inset:0;background-repeat:no-repeat;background-position:center;background-size:100% 100%}
+
+/* "stage" = the backdrop's box. Rays and canopy sit inside it in percent, so they line up with the art. */
+.lp-stage{position:absolute;left:-4%;width:108%;height:min(44.6vw,98vh);bottom:calc(var(--hf)*.3)}
+.lp-back{inset:0;transform:translate3d(calc(var(--mx)*-8px),calc(var(--sy)*.08px + var(--my)*-3px),0)}
+.lp-rays{left:38.2%;width:26.1%;top:0;aspect-ratio:410/345;opacity:.9;
+  transform:translate3d(calc(var(--mx)*-12px),calc(var(--sy)*-.15px + var(--my)*-4px),0)}
+.lp-rays .lp-i{animation:lp-rays 9s ease-in-out infinite alternate}
+.lp-canopy{left:43.9%;width:62.5%;top:0;aspect-ratio:982/502;
+  transform:translate3d(calc(var(--mx)*-40px),calc(var(--sy)*-.5px + var(--my)*-6px),0)}
+.lp-canopy .lp-i{transform-origin:70% 0;animation:lp-sway 11s ease-in-out infinite alternate}
+.lp-front{left:-4%;width:108%;height:var(--hf);bottom:0;
+  transform:translate3d(calc(var(--mx)*-30px),calc(var(--sy)*.3px + var(--my)*-4px),0)}
+.lp-deer{position:absolute;left:73%;bottom:calc(var(--hf)*.5);width:4.4vw;aspect-ratio:67/76;
+  background:center/contain no-repeat;mix-blend-mode:screen;opacity:calc(.2 + var(--t)*.8);
+  animation:lp-deer 6s ease-in-out infinite alternate;
+  transform:translate3d(calc(var(--mx)*-30px),calc(var(--sy)*.3px),0)}
+@keyframes lp-sway{from{transform:rotate(-.4deg)}to{transform:rotate(.4deg) translateY(2px)}}
+@keyframes lp-rays{from{opacity:.55}to{opacity:1}}
+@keyframes lp-deer{from{filter:brightness(.8)}to{filter:brightness(1.35)}}
+
+/* keeps the hero text readable on the left, fades out as the scene goes to night */
+.lp-scrim{position:absolute;inset:0;opacity:calc(1 - var(--t));
+  background:linear-gradient(90deg,rgba(2,12,22,.72) 0%,rgba(2,12,22,.38) 42%,transparent 70%)}
+/* night: darkens the jungle while the cave art fades in behind it */
+.lp-tint{position:absolute;inset:0;background:#020c14;opacity:calc(var(--t)*.8)}
+
+.lp-fly{position:absolute;border-radius:50%;background:#d8ffd0;box-shadow:0 0 10px 3px rgba(190,255,170,.7);
+  opacity:calc(.15 + var(--t)*.85);animation:lp-float 8s ease-in-out infinite alternate,lp-twinkle 3s ease-in-out infinite}
+@keyframes lp-float{from{transform:translate(0,0)}to{transform:translate(22px,-30px)}}
+@keyframes lp-twinkle{0%,100%{filter:brightness(.6)}50%{filter:brightness(1.4)}}
+
+/* ---------- content ---------- */
+.lp-main{position:relative;z-index:5}
+.lp-eyebrow{font-size:clamp(11px,.9vw,14px);letter-spacing:.3em;text-transform:uppercase;color:#8fd3ff;margin-bottom:1em;
+  text-shadow:0 1px 10px rgba(0,8,30,.9)}
+.lp-hero{min-height:100vh;display:flex;align-items:center;padding:96px clamp(20px,6vw,88px) 14vh}
+.lp-hero-inner{max-width:40rem}
+.lp-title{margin:0;font-family:var(--font-display,"Cormorant Garamond",Georgia,serif);font-weight:500;color:#f2faff;
+  font-size:clamp(48px,min(8vw,15vh),116px);line-height:.95;
+  text-shadow:0 2px 30px rgba(0,10,40,.95),0 0 46px rgba(120,200,255,.4)}
+.lp-script{font-family:var(--font-display,"Cormorant Garamond",Georgia,serif);font-style:italic;color:#b4e2ff;
+  font-size:clamp(20px,2.2vw,32px);margin:.5em 0 .3em;text-shadow:0 1px 16px rgba(0,8,30,.95)}
+.lp-lead{font-size:clamp(15px,1.3vw,19px);line-height:1.55;max-width:30em;color:#d6e8ff;margin:0 0 1.5em;
+  text-shadow:0 1px 14px rgba(0,8,30,.95)}
+.lp-cta-row{display:flex;gap:12px;flex-wrap:wrap}
+
+.lp-sec{padding:clamp(48px,10vh,120px) clamp(20px,6vw,88px);max-width:1280px;margin:0 auto;scroll-margin-top:72px}
+.lp-head{text-align:center;margin-bottom:clamp(28px,5vh,56px)}
+.lp-h2{margin:0;font-family:var(--font-display,"Cormorant Garamond",Georgia,serif);font-weight:500;color:#f2faff;
+  font-size:clamp(32px,4.6vw,68px);line-height:1.02;text-shadow:0 2px 24px rgba(0,10,40,.9)}
+.lp-final{text-align:center;padding-bottom:clamp(60px,14vh,160px)}
+.lp-row{display:grid;gap:clamp(12px,1.6vw,24px)}
+.lp-row.four{grid-template-columns:repeat(4,1fr)}
+.lp-row.three{grid-template-columns:repeat(3,1fr)}
+.lp-card{border:1.5px solid rgba(124,198,255,.38);border-radius:clamp(16px,1.8vw,24px);padding:clamp(18px,1.8vw,28px);
+  background:linear-gradient(160deg,rgba(10,30,70,.7),rgba(3,10,26,.78));backdrop-filter:blur(8px);
+  transition:transform .25s,border-color .25s,box-shadow .25s}
+.lp-card:hover{transform:translateY(-5px);border-color:#a8dcff;box-shadow:0 0 34px rgba(100,180,255,.3)}
+.lp-card .ico{font-size:1.3em;color:#9ed3ff;margin-right:.45em}
+.lp-card h3{margin:0 0 .5em;font-size:clamp(14px,1.15vw,17px);letter-spacing:.09em;text-transform:uppercase;color:#fff;font-weight:700}
+.lp-card p{margin:0;font-size:clamp(13px,1.05vw,15px);line-height:1.55;color:#bcd4f6}
+.lp-num{font-size:clamp(28px,3vw,44px);font-weight:800;color:#7cc6ff;line-height:1;margin-bottom:.3em;
+  text-shadow:0 0 18px rgba(124,198,255,.6)}
+.lp-footer{text-align:center;padding:26px 18px 34px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6f90bf}
+
+/* reveal on scroll (only hidden once JavaScript is running) */
+.lp-ready .lp-reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.lp-ready .lp-reveal.is-in{opacity:1;transform:none}
+.lp-ready .lp-reveal[data-d="1"]{transition-delay:.1s}
+.lp-ready .lp-reveal[data-d="2"]{transition-delay:.2s}
+.lp-ready .lp-reveal[data-d="3"]{transition-delay:.3s}
+
+/* ---------- login card (same glass look as the cards above) ---------- */
+.lp-auth{max-width:440px;margin:28px auto 0;text-align:left;border:1.5px solid rgba(124,198,255,.5);
+  border-radius:26px;padding:clamp(20px,2.4vw,32px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:linear-gradient(160deg,rgba(10,30,70,.78),rgba(3,10,26,.86));box-shadow:0 0 70px rgba(70,150,255,.22)}
+.lp-auth-tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(124,198,255,.12);margin-bottom:6px}
+.lp-auth-tab{flex:1;border:0;border-radius:999px;padding:9px 12px;background:transparent;color:#cfe2ff;font:inherit;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.lp-auth-tab[aria-selected="true"]{background:#7cc6ff;color:#06122c}
+.lp-auth-tab:focus-visible,.lp-auth .lp-btn:focus-visible,.lp-auth-alt a:focus-visible{outline:2px solid #bfe8ff;outline-offset:2px}
+.lp-auth label{display:block;margin:14px 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#cfe2ff}
+.lp-auth input{width:100%;background:rgba(3,10,30,.72);border:1px solid rgba(124,198,255,.45);color:#fff;
+  border-radius:999px;padding:12px 18px;font:inherit;font-size:16px}
+.lp-auth input:focus-visible{outline:none;border-color:#bfe8ff;box-shadow:0 0 0 3px rgba(124,198,255,.28)}
+.lp-auth input::placeholder{color:#7f9fcf}
+.lp-auth button.lp-btn{width:100%;margin-top:20px;cursor:pointer;font-family:inherit}
+.lp-auth button:disabled{opacity:.6;cursor:progress}
+.lp-auth-msg{margin:14px 0 0;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.45}
+.lp-auth-msg.error{background:rgba(255,120,150,.12);border:1px solid rgba(255,150,175,.5);color:#ffd0dc}
+.lp-auth-msg.ok{background:rgba(120,240,190,.1);border:1px solid rgba(127,240,194,.45);color:#c9ffe9}
+.lp-auth-alt{margin:16px 0 0;text-align:center;font-size:13px;color:#9db9e3}
+.lp-auth-alt a{color:#9ed3ff}
+.lp-auth-hi{text-align:center}
+.lp-auth-lead{margin:0 0 18px;font-size:16px;color:#dbe8ff;word-break:break-word}
+.lp-auth-hi .lp-btn{width:auto}
+
+/* ---------- smaller screens ---------- */
+@media (max-width:1000px){
+  .lp-row.four{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:700px){
+  .lp-hide-sm{display:none}
+  .lp-row.four,.lp-row.three{grid-template-columns:1fr}
+  /* portrait phones: show the stone face, bigger, instead of a thin strip */
+  .lp-scene{--hf:11vh}
+  .lp-stage{left:-170%;width:300%;height:124vw}
+  .lp-front{left:-60%;width:220%}
+  .lp-deer{left:62%;width:11vw}
+  .lp-scrim{background:linear-gradient(180deg,rgba(2,12,22,.55),rgba(2,12,22,.25))}
+}
+@media (prefers-reduced-motion:reduce){
+  .lp-fly,.lp-rays .lp-i,.lp-canopy .lp-i,.lp-deer{animation:none}
+  .lp-ready .lp-reveal{opacity:1;transform:none;transition:none}
+}

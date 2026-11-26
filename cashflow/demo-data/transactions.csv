@@ -1,0 +1,7 @@
+Date,Description,Amount,Type,Category,Client ID
+2026-11-01,Acme monthly payment,8500,income,Revenue,acme
+2026-11-02,Pixel project payment,2500,income,Revenue,pixel
+2026-11-03,Office rent,3200,expense,Operations,
+2026-11-04,Adobe subscription,65,expense,Software,
+2026-11-05,Figma subscription,45,expense,Software,
+2026-11-06,Cloud hosting,180,expense,Technology,

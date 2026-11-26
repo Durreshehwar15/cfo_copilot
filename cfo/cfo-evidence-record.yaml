@@ -1,0 +1,13 @@
+﻿policy: cfo-evidence-recorded
+gates:
+  - id: finalized-pack
+    metric: run.status
+    equals: finalized
+    severity: blocking
+    message: Evidence pack must be finalized.
+
+  - id: contains-test-record
+    metric: totals.tests
+    min: 1
+    severity: blocking
+    message: Evidence pack must contain at least one test record.

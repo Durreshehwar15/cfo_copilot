@@ -1,0 +1,77 @@
+/* Dashboard typography: exactly two fonts.
+   - National Park: all text, numbers, buttons, card headings, inputs and chart labels
+   - Redaction 35: the page title only */
+.nt-root.nt-dash{font-family:var(--font-body)}
+.nt-root.nt-dash .nt-title{font-family:var(--font-display);font-weight:400;text-transform:none;letter-spacing:.01em}
+.nt-root.nt-dash .nt-title{font-size:36px;line-height:1.1}
+/* card headings look like the normal buttons: outlined pill, same font and size */
+.nt-root.nt-dash .nt-ribbon{clip-path:none;background:transparent;color:#dbe8ff;border:1.5px solid #7cc6ff;border-radius:999px;
+  padding:9px 24px;font-family:var(--font-body);font-size:18px;font-weight:700;letter-spacing:.04em;text-transform:none;
+  margin-bottom:16px;cursor:default}
+.nt-root.nt-dash svg text{font-family:var(--font-body)}
+
+/* ---------- What if panel ---------- */
+.nt-dash .nt-wi{display:grid;gap:14px}
+.nt-dash .nt-wi-row{display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:16px 18px;border:1.5px solid rgba(124,198,255,.25);border-radius:16px;background:rgba(3,10,30,.45)}
+.nt-dash .nt-wi-stack{flex-direction:column;align-items:stretch;gap:12px}
+.nt-dash .nt-wi-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nt-dash .nt-wi-title{font-size:18px;font-weight:700;color:#fff}
+.nt-dash .nt-wi-sub{font-size:15px;color:#b8d2f5;margin-top:2px}
+.nt-dash .nt-wi-value{font-size:26px;font-weight:800;color:#fff;text-align:right;line-height:1.1}
+.nt-dash .nt-wi-value span{display:block;font-size:13px;font-weight:500;color:#9ed3ff;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+
+/* on / off switch */
+.nt-dash .nt-switch{position:relative;flex:none;width:56px;height:32px;border-radius:999px;cursor:pointer;
+  border:1.5px solid rgba(124,198,255,.55);background:rgba(124,198,255,.12);transition:background .2s,border-color .2s}
+.nt-dash .nt-switch span{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+  background:#9ed3ff;transition:transform .2s,background .2s}
+.nt-dash .nt-switch[aria-checked="true"]{background:#7cc6ff;border-color:#7cc6ff}
+.nt-dash .nt-switch[aria-checked="true"] span{transform:translateX(24px);background:#06122c}
+.nt-dash .nt-switch:focus-visible,.nt-dash .nt-slider:focus-visible{outline:2px solid #e6f3ff;outline-offset:3px}
+
+/* slider: filled track + round thumb */
+.nt-dash .nt-slider{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0}
+.nt-dash .nt-slider::-webkit-slider-runnable-track{height:8px;border-radius:999px;
+  background:linear-gradient(90deg,#7cc6ff var(--pct,0%),rgba(124,198,255,.2) var(--pct,0%))}
+.nt-dash .nt-slider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;
+  background:#e6f3ff;border:3px solid #7cc6ff;box-shadow:0 0 14px rgba(124,198,255,.6)}
+.nt-dash .nt-slider::-moz-range-track{height:8px;border-radius:999px;background:rgba(124,198,255,.2)}
+.nt-dash .nt-slider::-moz-range-progress{height:8px;border-radius:999px;background:#7cc6ff}
+.nt-dash .nt-slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#e6f3ff;border:3px solid #7cc6ff;
+  box-shadow:0 0 14px rgba(124,198,255,.6)}
+.nt-dash .nt-wi-scale{display:flex;justify-content:space-between;font-size:14px;color:#9ab6e0}
+
+/* result strip */
+.nt-dash .nt-wi-result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:stretch}
+.nt-dash .nt-wi-stat{padding:12px 16px;border-radius:14px;border:1.5px solid rgba(124,198,255,.25);background:rgba(3,10,30,.45)}
+.nt-dash .nt-wi-stat span{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9ed3ff;margin-bottom:4px}
+.nt-dash .nt-wi-stat b{font-size:20px;color:#fff}
+.nt-dash .nt-wi-stat b.nt-in{color:#7ff0c2}.nt-dash .nt-wi-stat b.nt-out{color:#ffb4c8}
+.nt-dash .nt-wi-reset{align-self:center}
+.nt-dash .nt-wi-reset:disabled{opacity:.4;cursor:default;box-shadow:none;background:transparent}
+@media (max-width:760px){
+  .nt-dash .nt-wi-result{grid-template-columns:1fr}
+  .nt-dash .nt-wi-row{padding:14px}
+}
+
+/* ---------- Transactions: search, group, sort ---------- */
+.nt-dash .nt-tx-controls{display:grid;gap:12px;margin-bottom:14px}
+.nt-dash .nt-search{width:100%;padding:11px 20px;border-radius:999px;font-size:17px;color:#fff;
+  background:rgba(3,10,30,.6);border:1.5px solid rgba(124,198,255,.5);outline:none}
+.nt-dash .nt-search::placeholder{color:#8fb0de}
+.nt-dash .nt-search:focus{border-color:#bfe8ff;box-shadow:0 0 0 3px rgba(124,198,255,.25)}
+.nt-dash .nt-tx-row{display:flex;flex-wrap:wrap;gap:12px 28px}
+.nt-dash .nt-tx-field{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nt-dash .nt-tx-field>span{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#9ed3ff}
+.nt-dash .nt-seg{display:inline-flex;border:1.5px solid rgba(124,198,255,.5);border-radius:999px;overflow:hidden}
+.nt-dash .nt-seg button{padding:7px 16px;font-size:16px;font-weight:600;color:#dbe8ff;background:transparent;border:0;cursor:pointer;transition:background .15s}
+.nt-dash .nt-seg button+button{border-left:1.5px solid rgba(124,198,255,.3)}
+.nt-dash .nt-seg button:hover{background:rgba(124,198,255,.15)}
+.nt-dash .nt-seg button[aria-pressed="true"]{background:#e6f3ff;color:#06122c}
+.nt-dash .nt-tx-count{font-size:14px;color:#9ab6e0}
+.nt-dash .nt-table th{text-align:left;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9ed3ff;font-weight:600;padding:6px 8px}
+.nt-dash .nt-table .nt-grp td{padding:14px 8px 8px;border-top:1.5px solid rgba(124,198,255,.35);font-weight:700;color:#fff;font-size:16px}
+.nt-dash .nt-table .nt-grp td span{margin-left:10px;font-weight:500;font-size:14px;color:#9ab6e0}
+.nt-dash .nt-table .nt-grp td:last-child{text-align:right}
+.nt-dash .nt-tx-empty{padding:22px 8px;text-align:center;color:#9ab6e0}

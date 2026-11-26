@@ -1,0 +1,4 @@
+﻿date,description,amount,category,client
+2026-11-01,Customer payment,5000,income,Acme Corp
+2026-11-05,Office rent,-1200,expense,
+2026-11-10,Software subscription,-50,software,Notion
